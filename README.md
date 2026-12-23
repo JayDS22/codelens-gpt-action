@@ -14,11 +14,11 @@ CodeLens is a production-grade GPT Action that lets ChatGPT users paste a GitHub
 
 ```mermaid
 flowchart LR
-    A[ChatGPT GPT Action / UI] <--> B[FastAPI Backend<br/>SSE Streaming]
-    B <--> C[GitHub API<br/>PR Diffs]
-    B --> D[(PostgreSQL<br/>Cache)]
-    B --> E[(Redis<br/>Rate Limit)]
-    B --> F[GPT-4o<br/>Review]
+    gpt["ChatGPT GPT<br/>Action / UI"] <--> api["FastAPI Backend<br/>(SSE Streaming)"]
+    api <--> gh["GitHub API<br/>(PR Diffs)"]
+    api --> pg["PostgreSQL<br/>(Cache)"]
+    api --> rd["Redis<br/>(Rate Limit)"]
+    api --> gpt4["GPT-4o<br/>(Review)"]
 ```
 
 ## Features
